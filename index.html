@@ -406,6 +406,26 @@ footer a:hover{color:var(--amber2)}
 /* interactive elements are never opacity-hidden pre-reveal (blur/slide only) */
 html.js .reveal:is(button,a,summary):not(.in),
 html.js .reveal:has(a,button,summary):not(.in){opacity:1}
+
+/* mobile header: the top call button must never run off the right edge.
+   The logo is the shrinkable item (its name may wrap to two lines on very
+   narrow screens); the call button keeps its full size inside the gutter. */
+@media(max-width:620px){
+  .wrap{width:calc(100% - 28px)}
+  header.site .wrap{gap:8px}
+  .logo{flex:1 1 auto;min-width:0;gap:8px;margin-right:0}
+  .logo>span:last-child{min-width:0}
+  .logo .name{white-space:normal;overflow-wrap:break-word;line-height:1}
+  .logo-mark{width:38px;height:38px;flex:none}
+  header.site.scrolled .logo-mark{width:34px;height:34px}
+  .btn-call{flex:0 0 auto;max-width:100%;padding:10px 12px;font-size:.92rem}
+  .topbar .wrap{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .logo-mark{width:34px;height:34px;font-size:1.1rem}
+  .logo .name{font-size:.9rem}
+  .btn-call{padding:9px 10px;font-size:.88rem}
+}
 </style>
 </head>
 <body>
